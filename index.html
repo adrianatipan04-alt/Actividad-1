@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exploradores de mi comunidad | Estudios Sociales 3.º EGB</title>
+<style>
+:root{--navy:#17324d;--blue:#246b9b;--sky:#eaf5fb;--green:#27845b;--gold:#f2b544;--ink:#263746;--muted:#647586;--paper:#fff;--line:#dce6ed;--soft:#f5f8fa}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header{background:linear-gradient(120deg,#17324d,#246b9b);color:white;padding:24px 5vw 30px}
+.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;letter-spacing:.3px}.tag{font-size:.82rem;background:#ffffff22;border:1px solid #ffffff55;padding:6px 11px;border-radius:30px}
+.hero{max-width:1100px;margin:28px auto 0}.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.05;margin:0 0 12px}.hero p{max-width:680px;color:#e3eff7;margin:0}
+main{max-width:1100px;margin:24px auto;padding:0 18px 50px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 25px #17324d0b;margin-bottom:18px}
+h2{margin:0 0 12px;color:var(--navy)}h3{margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted)}.small{font-size:.88rem}
+label{display:block;font-weight:650;margin:12px 0 5px}input[type=text]{width:100%;max-width:520px;padding:12px 13px;border:1px solid #b9cbd8;border-radius:10px;font:inherit}
+button{border:0;border-radius:11px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:white;transition:.15s}button:hover{filter:brightness(.94);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#e8f1f6;color:var(--navy)}.gold{background:var(--gold);color:#3e3217}.danger{background:#fcebea;color:#963b35}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.level{border:1px solid var(--line);border-radius:15px;padding:18px;background:var(--paper);display:flex;flex-direction:column;gap:8px}.level .emoji{font-size:2rem}.level p{margin:0;color:var(--muted);font-size:.92rem;flex:1}.level .status{font-size:.8rem;font-weight:750;color:var(--green)}
+.progress{height:10px;background:#e7eef2;border-radius:30px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#27845b,#6cbd8c);width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}.stat{background:var(--soft);border-radius:12px;padding:12px}.stat strong{font-size:1.45rem;color:var(--navy);display:block}
+.question{border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0}.question p{font-weight:700;margin:0 0 12px}.option{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer}.option:hover{background:var(--sky)}.option input{margin-right:8px}.feedback{padding:12px;border-radius:10px;margin-top:12px}.good{background:#e8f6ee;color:#1d6742}.bad{background:#fff2df;color:#805315}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.85rem}
+.report-head{border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:15px}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left}th{background:var(--soft)}
+@media(max-width:600px){header{padding:18px}.panel{padding:16px}.top{align-items:flex-start;flex-direction:column}}
+@media print{body{background:white}.no-print,header,.screen-only{display:none!important}main{max-width:none;margin:0;padding:0}.panel{box-shadow:none;border:0;padding:0}.print-report{display:block!important}.print-report h2{margin-top:18px} }
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">🧭 EXPLORADORES DE MI COMUNIDAD</div><div class="tag">Estudios Sociales · 3.º EGB</div></div>
+ <div class="hero"><h1>Aprendo, descubro<br>y transformo mi entorno</h1><p>Una aventura para conocer nuestra comunidad, convivir con respeto y resolver situaciones de la vida cotidiana.</p></div>
+</header>
+<main>
+<section id="register" class="panel">
+ <h2>¡Bienvenido/a, explorador/a!</h2>
+ <p class="muted">Escribe tus nombres y apellidos para comenzar tu recorrido de aprendizaje. Tu avance se guardará en este dispositivo.</p>
+ <label for="studentName">Nombres y apellidos</label>
+ <input id="studentName" type="text" maxlength="90" placeholder="Ej.: María Fernanda Pérez" autocomplete="name">
+ <div class="row" style="margin-top:15px"><button id="startBtn">Comenzar aventura</button><span id="registerMsg" class="small muted" role="status"></span></div>
+</section>
+
+<section id="dashboard" class="hidden">
+ <div class="panel">
+  <div class="row" style="justify-content:space-between"><div><div class="small muted">ESTUDIANTE</div><h2 id="welcomeName" style="margin:2px 0">Explorador/a</h2></div><button class="secondary no-print" id="changeStudent">Cambiar estudiante</button></div>
+  <div class="stats"><div class="stat"><span class="small muted">Puntaje acumulado</span><strong id="totalScore">0/30</strong></div><div class="stat"><span class="small muted">Niveles completados</span><strong id="completedCount">0/3</strong></div><div class="stat"><span class="small muted">Progreso</span><strong id="progressText">0%</strong></div></div>
+  <div class="progress"><span id="progressBar"></span></div>
+ </div>
+ <div class="panel">
+  <h2>Tu ruta de aprendizaje</h2><p class="muted">Avanza desde el reconocimiento de conceptos hasta la solución de problemas de tu entorno.</p>
+  <div class="grid">
+   <article class="level"><div class="emoji">🌱</div><h3>1. Nivel básico</h3><p>Reconoce tu comunidad, sus lugares y las personas que forman parte de ella.</p><div class="status" id="status0">Pendiente</div><button data-level="0">Iniciar nivel</button></article>
+   <article class="level"><div class="emoji">🤝</div><h3>2. Nivel medio</h3><p>Aplica normas de convivencia, respeto y colaboración en situaciones cotidianas.</p><div class="status" id="status1">Pendiente</div><button data-level="1">Iniciar nivel</button></article>
+   <article class="level"><div class="emoji">🧩</div><h3>3. Nivel avanzado</h3><p>Analiza un problema de la comunidad y propone soluciones responsables.</p><div class="status" id="status2">Pendiente</div><button data-level="2">Iniciar nivel</button></article>
+  </div>
+ </div>
+ <div class="panel no-print"><h2>Tu reporte</h2><p class="muted">Al completar los niveles podrás revisar tus resultados y guardar el reporte como PDF.</p><button id="reportBtn" class="gold">Ver y descargar reporte PDF</button></div>
+</section>
+
+<section id="activity" class="panel hidden">
+ <div class="row" style="justify-content:space-between"><div><div class="small muted" id="levelKicker">NIVEL</div><h2 id="activityTitle">Actividad</h2></div><button class="secondary no-print" id="backBtn">Volver a la ruta</button></div>
+ <p id="activityIntro" class="muted"></p>
+ <div id="questions"></div>
+ <div class="row no-print"><button id="submitBtn">Revisar respuestas</button><button id="continueBtn" class="gold hidden">Guardar resultado y continuar</button></div>
+ <div id="resultBox" aria-live="polite"></div>
+</section>
+
+<section id="report" class="panel hidden print-report">
+ <div class="report-head"><div class="small muted">ECOSISTEMA DE APRENDIZAJE · ESTUDIOS SOCIALES</div><h2>Reporte individual de resultados</h2><div id="reportStudent"></div><div class="small muted" id="reportDate"></div></div>
+ <div id="reportContent"></div>
+ <div class="no-print row"><button onclick="window.print()" class="gold">Imprimir / Guardar como PDF</button><button id="closeReport" class="secondary">Volver a la ruta</button></div>
+ <p class="small muted">Este reporte presenta evidencias de las actividades desarrolladas en esta plataforma. Complementa la evaluación docente y no reemplaza el juicio profesional del docente.</p>
+</section>
+</main>
+<footer>Recurso didáctico demostrativo · Tercer año de Educación General Básica · Ecuador</footer>
+<script>
+const levels = [
+ {title:"Exploradores de mi comunidad",intro:"Observa tu entorno y reconoce los lugares, servicios y personas que ayudan a la comunidad.",competency:"Reconoce elementos y servicios de su comunidad y comprende su importancia.",content:"La comunidad: espacios, servicios, personas e instituciones.",questions:[
+  {q:"¿Cuál de estos lugares brinda atención cuando una persona está enferma?",o:["Parque","Centro de salud","Cancha"],a:1,why:"El centro de salud atiende a las personas y cuida su bienestar."},
+  {q:"¿Quiénes forman parte de una comunidad?",o:["Solamente los adultos","Las personas que viven y comparten ese espacio","Solo quienes trabajan en tiendas"],a:1,why:"Una comunidad está formada por niñas, niños y personas adultas que conviven en un lugar."},
+  {q:"Si necesitas encontrar tu escuela en un croquis, ¿qué te puede ayudar?",o:["Las referencias de lugares cercanos","El color de tu ropa","El día de tu cumpleaños"],a:0,why:"Las referencias, como el parque o la iglesia, ayudan a ubicar lugares."}
+ ]},
+ {title:"Convivimos y colaboramos",intro:"En la escuela y en la comunidad compartimos espacios. Lee cada situación y elige una respuesta respetuosa.",competency:"Practica el respeto, la inclusión, la cooperación y el cumplimiento de acuerdos.",content:"Convivencia, respeto a las diferencias, normas y colaboración.",questions:[
+  {q:"Llega un compañero nuevo y está solo durante el recreo. ¿Qué puedes hacer?",o:["Invitarlo a jugar e incluirlo","Ignorarlo","Burlarte porque no conoce a nadie"],a:0,why:"La inclusión y la amistad ayudan a construir una convivencia respetuosa."},
+  {q:"En el aula dos estudiantes quieren usar el mismo material. ¿Qué solución es adecuada?",o:["Quitárselo por la fuerza","Turnarse y llegar a un acuerdo","Esconder el material"],a:1,why:"Dialogar y establecer turnos permite resolver desacuerdos pacíficamente."},
+  {q:"¿Por qué son importantes las normas de convivencia?",o:["Porque ayudan a cuidarnos y respetarnos","Porque impiden aprender","Porque solo sirven para castigar"],a:0,why:"Los acuerdos permiten compartir espacios de forma segura y respetuosa."}
+ ]},
+ {title:"Misión: una comunidad mejor",intro:"Lee el caso, analiza el problema y selecciona las acciones que pueden ayudar a resolverlo.",competency:"Analiza situaciones del entorno, toma decisiones y propone acciones para el bien común.",content:"Participación, cuidado de espacios comunes y solución de problemas.",questions:[
+  {q:"CASO: En el parque del barrio hay papeles y botellas en el suelo. ¿Cuál es el problema principal?",o:["La falta de cuidado del espacio común","Que hay muchos árboles","Que los niños juegan"],a:0,why:"La basura afecta la limpieza y el bienestar de quienes usan el parque."},
+  {q:"¿Qué propuesta ayudaría a mejorar la situación?",o:["Dejar más basura","Organizar una jornada de limpieza y colocar recipientes","Cerrar el parque para siempre"],a:1,why:"La limpieza colaborativa y el uso de recipientes son acciones concretas y responsables."},
+  {q:"¿Cómo puedes contribuir para que el cambio se mantenga?",o:["Botar los residuos en su lugar y animar a otros a cuidar el parque","Esperar que una sola persona lo haga todo","Romper los recipientes"],a:0,why:"La responsabilidad individual y la cooperación ayudan a cuidar los espacios comunes."}
+ ]}
+];
+let student="",current=0,answers=[],results=[null,null,null],checked=false;
+const $=id=>document.getElementById(id);
+function show(id){["register","dashboard","activity","report"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function start(){const n=$("studentName").value.trim().replace(/\s+/g," ");if(n.split(" ").length<2){$("registerMsg").textContent="Escribe al menos tus nombres y un apellido.";return;}student=n;const saved=localStorage.getItem("exploradores_"+student.toLowerCase());if(saved){try{results=JSON.parse(saved)}catch(e){results=[null,null,null]}}else results=[null,null,null];$("welcomeName").textContent=student;show("dashboard");renderDashboard();}
+function save(){localStorage.setItem("exploradores_"+student.toLowerCase(),JSON.stringify(results));}
+function renderDashboard(){let done=results.filter(Boolean).length,total=results.reduce((s,r)=>s+(r?r.score:0),0);$("totalScore").textContent=total+"/30";$("completedCount").textContent=done+"/3";$("progressText").textContent=Math.round(done/3*100)+"%";$("progressBar").style.width=(done/3*100)+"%";results.forEach((r,i)=>{$("status"+i).textContent=r?`Completado · ${r.score}/10`:"Pendiente";document.querySelector(`[data-level="${i}"]`).textContent=r?"Volver a practicar":"Iniciar nivel";});}
+function openLevel(i){current=i;answers=[];checked=false;const l=levels[i];$("levelKicker").textContent="NIVEL "+(i+1)+" DE 3";$("activityTitle").textContent=l.title;$("activityIntro").textContent=l.intro;$("resultBox").innerHTML="";$("continueBtn").classList.add("hidden");$("submitBtn").disabled=false;$("questions").innerHTML=l.questions.map((q,j)=>`<div class="question"><p>${j+1}. ${q.q}</p>${q.o.map((o,k)=>`<label class="option"><input type="radio" name="q${j}" value="${k}"> ${o}</label>`).join("")}<div id="fb${j}"></div></div>`).join("");show("activity");}
+function submit(){let qs=levels[current].questions;let missing=[];answers=[];qs.forEach((q,j)=>{let el=document.querySelector(`input[name="q${j}"]:checked`);if(!el)missing.push(j+1);else answers[j]=Number(el.value)});if(missing.length){$("resultBox").innerHTML=`<div class="feedback bad">Responde todas las preguntas antes de revisar. Te faltan: ${missing.join(", ")}.</div>`;return;}let correct=0;qs.forEach((q,j)=>{let ok=answers[j]===q.a;if(ok)correct++;$("fb"+j).innerHTML=`<div class="feedback ${ok?"good":"bad"}">${ok?"¡Muy bien!":"Vamos a aprender:"} ${q.why}</div>`;});let score=Math.round(correct/qs.length*10*10)/10;window.pending={score,correct,total:qs.length};$("resultBox").innerHTML=`<div class="feedback ${score>=7?"good":"bad"}"><strong>Resultado: ${score}/10</strong><br>Respuestas correctas: ${correct} de ${qs.length}. ${score>=7?"¡Buen trabajo! Sigue aplicando lo aprendido.":"Puedes volver a intentarlo y reforzar estas ideas."}</div>`;$("submitBtn").disabled=true;$("continueBtn").classList.remove("hidden");checked=true;}
+function finish(){const p=window.pending;if(!p)return;const old=results[current];if(!old||p.score>old.score)results[current]={...p,date:new Date().toLocaleDateString("es-EC")};save();renderDashboard();show("dashboard");}
+function report(){if(!student)return;let done=results.filter(Boolean).length,total=results.reduce((s,r)=>s+(r?r.score:0),0),avg=done? (total/done).toFixed(1):"0.0";$("reportStudent").innerHTML=`<strong>Estudiante:</strong> ${escapeHtml(student)}<br><strong>Promedio de niveles realizados:</strong> ${avg}/10 · <strong>Niveles completados:</strong> ${done}/3`;$("reportDate").textContent="Fecha de emisión: "+new Date().toLocaleDateString("es-EC");$("reportContent").innerHTML=`<h3>Resultados por nivel</h3><table><thead><tr><th>Nivel</th><th>Contenido curricular</th><th>Puntaje</th><th>Estado</th></tr></thead><tbody>${levels.map((l,i)=>`<tr><td>${i+1}. ${l.title}</td><td>${l.content}</td><td>${results[i]?results[i].score+"/10":"—"}</td><td>${results[i]?"Completado":"Pendiente"}</td></tr>`).join("")}</tbody></table><h3>Retroalimentación por competencias</h3>${levels.map((l,i)=>{let r=results[i];return `<div class="question"><strong>${l.title}</strong><p class="small">${l.competency}</p>${r?`<p><strong>Desempeño:</strong> ${r.score>=8?"Demuestra un buen dominio de los aprendizajes trabajados.":r.score>=7?"Alcanza los aprendizajes esenciales; conviene continuar practicando.":"Necesita acompañamiento y nuevas oportunidades de práctica."}</p><p><strong>Recomendación:</strong> ${i===0?"Recorrer la localidad e identificar servicios y puntos de referencia.":i===1?"Practicar acuerdos, turnos, diálogo e inclusión en situaciones escolares.":"Participar en acciones sencillas para cuidar los espacios comunes y explicar sus propuestas."}</p>`:"<p class='muted'>Nivel aún no completado. Se recomienda desarrollar las actividades para obtener evidencias de aprendizaje.</p>"}</div>`}).join("")}<h3>Escala orientativa</h3><p class="small">9–10: desempeño destacado · 7–8: aprendizaje esperado · 5–6: en proceso · 1–4: requiere apoyo y refuerzo.</p><p class="small muted">Los puntajes se calculan según las respuestas seleccionadas en esta actividad. La retroalimentación es orientativa y debe complementarse con la observación y evaluación del docente.</p>`;show("report");}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("startBtn").addEventListener("click",start);$("studentName").addEventListener("keydown",e=>{if(e.key==="Enter")start()});$("changeStudent").addEventListener("click",()=>{show("register");$("studentName").value=student});document.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",()=>openLevel(Number(b.dataset.level))));$("backBtn").addEventListener("click",()=>{show("dashboard");renderDashboard()});$("submitBtn").addEventListener("click",submit);$("continueBtn").addEventListener("click",finish);$("reportBtn").addEventListener("click",report);$("closeReport").addEventListener("click",()=>{show("dashboard");renderDashboard()});
+</script>
+</body>
+</html>
